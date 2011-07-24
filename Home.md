@@ -1,1 +1,1 @@
-Welcome to the kefirbb wiki!
+KefirBB id Java-library for text processing.
