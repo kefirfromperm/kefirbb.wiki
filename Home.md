@@ -1,1 +1,1 @@
-KefirBB id Java-library for text processing.
+KefirBB is a Java-library for text processing.
