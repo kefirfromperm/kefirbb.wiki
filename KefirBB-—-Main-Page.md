@@ -6,3 +6,4 @@ Documentation
 =============
 * [[User Guide (English)]]
 * [[Руководство пользователя (русский)]]
+* [Javadoc API](https://www.javadoc.io/doc/org.kefirsf/kefirbb/)
