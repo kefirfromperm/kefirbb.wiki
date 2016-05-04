@@ -1,40 +1,40 @@
-Руководство пользователя
-========================
+User Guide
+==========
 
-Руководство пользователя KefirBB, версия 1.2, русский язык.
+KefirBB User Guide, version 1.2, english.
 
-Введение
---------
+About
+-----
 
-KefirBB &mdash; это Java-библиотека для преобразования текста между различными форматами. Изначально KefirBB разрабатывалась для преобразования BB-кодов в HTML. Однако гибкие возможности конфигурирования позволили использовать её и для других преобразований. Например, для преобразования XML в HTML или для фильтрации HTML-тэгов.
+KefirBB is a Java-library for text processing. Initially it was developed for BBCode (Bulletin Board Code) to HTML translation. But flexible configuration allows to use it in others situations. For example XML-to-HTML translation or for HTML filtration. Now it supports Textile and Markdown markup languages. Actually it's the most powerfull and flexible Java-library for BBCode parsing.
 
-Новое в версии 1.2
+New in version 1.2
 ------------------
 
-* Полная поддержка Textile от [TxStyle](https://txstyle.org).
-* Частичная поддержка Markdown от [Markdown](https://daringfireball.net/projects/markdown/syntax).
-* Тэги для URL-адресов и Email: `<url/>`, `<email/>` &mdash; соответственно.
-* Условный тэг для шаблонов.
+* Full support of Textile from [TxStyle](https://txstyle.org).
+* Partial support of Markdown from [Markdown](https://daringfireball.net/projects/markdown/syntax).
+* New pattern element tags for URL and Email &mdash; `<url/>`, `<email/>`.
+* Conditional tag `if` in templates.
 
-Новое в версии 1.1
+New in version 1.1
 ------------------
 
-* Добавлены тэги паттерна начала строки, конца строки и пустой строки: `<bol/>`, `<eol/>`, `<blankline/>` &mdash; соответственно.
-* В паттерне можно указывать тэги-призраки (ghost). Если парсер увстречает такой тэг, позиция курсора не меняется.
-* Добавлены действия для переменных.
-* Можно указывать несколько паттернов в одном коде.
+* New pattern element tags for a beginning of line, an end of line and a blank line: `<bol/>`, `<eol/>`, `<blankline/>`.
+* The ghost tags. Parser parses them but doesn't change cursor position.
+* Actions for variables.
+* It is possible to describe a few patterns ion one code now.
 
-Новое в версии 1.0
+New in version 1.0
 ------------------
 
-* Изменены названия пакетов на `org.kefirsf.bb`.
-* Добавлена возможность не учитывать регистр при создании кодов.
-* Значительно увеличена производительность.
-* Добалено ограничение на максимальную вложенность кодов для предотвращения `java.lang.StackOverflowError`
-* Конфигурация для фильтрации HTML.
+* The package name was changed to `org.kefirsf.bb`.
+* add an ability to ignore case in codes.
+* Better performance.
+* Add a limitation for code nesting for preventing `java.lang.StackOverflowError`
+* Add a configuration for HTML filtration.
 
-Начало работы
--------------
+Getting Started
+---------------
 
 Для начала, Вам нужно подключить библиотеку **kefirbb** к вашему проекту. Для Maven-проектов достаточно прописать зависимость.
 
@@ -73,12 +73,12 @@ assert "<b>text</b>".equals(processor.process("[b]text[/b]"));
 
 Объект `processor` является потокобезопасным. Это означает, что его можно использовать в нескольких потоках одновременно.
 
-Дополнительные возможности
---------------------------
+Features
+--------
 
 Библиотека KefirBB имеет очень гибкую конфигурацию, которая позволяет использовать её не только для преобразования BB-кодов в HTML, но и для других преобразований текста. Например, для фильтрации HTML, введенного пользователем или для исключения специальных символов. Пользовтель, так же, может создать свою конфигурацию, практически для любого преобразования текста.
 
-### Фильтрация HTML ###
+### HTML Filtration ###
 
 В составе библиотеки KefirBB содержится конфигурация для фильтрации HTML. Фильтрацию HTML необходимо применять над текстами, введенными пользователем, для предотвращения XSS-атак, а так же во избежание проблем с версткой.
 
@@ -108,7 +108,7 @@ TextProcessor processor = BBProcessorFactory.getInstance()
 assert "&lt;p&gt;&lt;strong&gt;text&lt;/strong&gt;&lt;/p&gt;".equals(processor.process("**text**"));
 ```
 
-### Исключение специальных последовательностей ###
+### Escape special sequences ###
 
 Часто встает задача исключения специальных последовательностей символов из текста и замены их другими последовательностями. Для этой цели, библиотека KefirBB содержит специальный класс `org.kefirsf.bb.EscapeProcessor`. Класс содержит конструктор, на вход которому подается массив последовательностей для исключения и замены.
 
@@ -124,7 +124,7 @@ TextProcessor processor = new EscapeProcessor(
 assert "4bcd3fghijk1mn0pqrstuvwxyz".equals(processor.process("abcdefghijklmnopqrstuvwxyz"));
 ```
 
-### Исключение специальных символов XML ###
+### Escape XML ###
 
 Исключение специальных символов XML может понадобиться для вставки произвольного текста в XML или HTML документ. Эта задача появлется достаточно регулярно, поэтому библиотека KefirBB содержит специальную фабрику, которая строит объект <code>org.kefirsf.bb.EscapeProcessor</code>, сконфигурированный для исключения специальных символов XML.
 
@@ -133,7 +133,7 @@ TextProcessor processor = EscapeXmlProcessorFactory.getInstance().create();
 assert "&lt;escape tag&gt;".equals(processor.process("<escape tag>"));
 ```
 
-### Конфигурация пользователя ###
+### Custom Configuration ###
 
 Программист может создать свою собственную конфигурацию процессора для своих специфических нужд. Конфигурация может быть задана декларативно в XML файле или программно. Существует несколько способов использовать свою конфигурацию.
 
@@ -170,9 +170,9 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 
 Программную конфигурацию можно получить из XML-конфигурации при помощи фабрики `org.kefirsf.bb.ConfigurationFactory`.
 
-Конфигурация
-------------
-### Декларативная конфигурация
+Configuration Guide
+-------------------
+### XML Configuration ###
 
 Файл конфигурации &mdash; это XML-файл описывающий преобразование текста. Постоянный адрес схемы в Интернет (http://kefirsf.org/kefirbb/schema/kefirbb-1.2.xsd). В качестве корневого должен быть использован тэг `configuration` без атрибутов.
 
@@ -206,7 +206,7 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 </configuration>
 ```
 
-#### Коды
+#### Code ####
 
 Код &mdash; это основная единица преобразования текста. Именно код определяет какой фрагмент текста должен быть преобразован и как он должен быть преобразован.
 
@@ -228,7 +228,7 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 ```
 Тэг `code` может быть определен непосредственно внутри тэга `configuration` или внутри тэга `scope`.
 
-##### Паттерны
+##### Pattern #####
 Тэг `pattern` может содержать текст и тэги: `var`, `constant`, `junk`, `bol`, `eol`, `blankline`, `url`, `email`. Во время обработки, процессор ищет фрагменты текста соответствующие тексту и константам в тэге <code>pattern</code> кода. Для тэга `pattern` можно так же указать атрибут `ignoreCase`, типа `boolean`. Если значение атрибута `ignoreCase` равно `true`, сравнение текста с образцом не будет зависеть от регистра.
 
 Тэг `var` введен для определения переменных значений и имеет следующие атрибуты:
@@ -271,7 +271,7 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 * `name` &mdash; название переменной, в которую будет помещен email-адрес, по умолчанию `email`;
 * `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
 
-##### Шаблоны
+##### Template #####
 
 Тэг `template` может содержать текст и тэги `var` и `if`.
 
@@ -283,7 +283,7 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 
 Условный тэг `if` содержит аттрибут `name` и проверяет, была ли ранее проинициализирована переменная с данным именем. Если переменная с данным именем действительно была проинициализирована в данном коде, то в результирующий текст попадет содержимое тэга `if`. В противном случае &mdash; нет. Тэг `if`, так же как и тэг `template` может содержать текст, тэги `var` и `if`.
 
-#### Область видимости
+#### Scope ####
 
 Область видимости определяет какие коды могут быть использованы для обработки фрагмента текста. По умолчанию, используется область видимости с именем `ROOT`. Даже если она не определена в конфигурации то она все равно будет создана и в нее будут включены все коды определенные в тэге `configuration` но не в тэгах `scope`. Это удобно &mdash; для простых конфигурация с небольшим количеством кодов, разработчик может вовсе не заботиться об областях видимости.
 
@@ -299,7 +299,7 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 * `code` &mdash; для определения кода (см. выше);
 * `coderef` &mdash; для ссылки на код, определенный вне тэга `scope`. У тэга `coderef` определен один атрибут `name`, который должен совпадать с именем кода.
 
-#### Параметры
+#### Parameter ####
 
 Параметры &mdash; это заранее определенные переменные, которые могут быть использованы при генерации текста в кодах, префиксе и суффиксе. Параметры определяются внутри тэга `params` при помощи тэгов `param`, у которых есть 2 атрибута:
 * `name` &mdash; название переменной;
@@ -314,7 +314,7 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 
 Так же параметры могут быть заданы в отдельном файле `kefirbb.properties` или `kefirbb.properties.xml` в `classpath`. Форматы файлов определены в классе `java.util.Properties`.
 
-#### Префикс и суффикс
+#### Prefix and Suffix ####
 
 Префикс и суффикс добавляются в начале и конце обрабатываемого текста соответственно. Определяются при помощи тэгов `prefix` и `suffix`, аналогично тэгу `template`.
 
@@ -323,9 +323,9 @@ TextProcessor processor = BBProcessorFactory.getInstance().create(configuration)
 <suffix>&lt;!-- bbcodes end --&gt;</suffix>
 ```
 
-### Программная конфигурация
+### Programmatic Configuration ###
 
-Программная кофигурация задается классом `org.kefirsf.bb.conf.Configuration`. Пример:
+The programmatic configuration is defined by class `org.kefirsf.bb.conf.Configuration`. For example,
 
 ```java
 // Create configuration
