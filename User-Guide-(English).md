@@ -36,7 +36,7 @@ New in version 1.0
 Getting Started
 ---------------
 
-Для начала, Вам нужно подключить библиотеку **kefirbb** к вашему проекту. Для Maven-проектов достаточно прописать зависимость.
+for the beginning you have to add a dependency on **kefirbb** library to your project. It's easy for maven-based projects.
 
 ```xml
 <dependency>
@@ -45,9 +45,9 @@ Getting Started
     <version>1.2</version>
 </dependency>
 ```
-Для остальных проектов достаточно скачать [kefirbb-1.2.jar](https://bintray.com/kefirsf/libs/org.kefirsf%3Akefirbb/1.2/view) и проследить, чтобы он был добавлен в `classpath` приложения.
+For other projects you have to download [kefirbb-1.2.jar](https://bintray.com/kefirsf/libs/org.kefirsf%3Akefirbb/1.2/view) and put the library to the `classpath` of your application.
 
-Преобразованием текста занимаются объекты, реализующие интерфейс `org.kefirsf.bb.TextProcessor`.
+Text processing is done by objects which implements an interface `org.kefirsf.bb.TextProcessor`.
 
 ```java
 public interface TextProcessor {
@@ -58,20 +58,20 @@ public interface TextProcessor {
 }
 ```
 
-Как видно, интерфейс содержит несколько простых методов, которые получают на вход текст в объектах различных типов, преобразовывают его, а затем возращают преобразованный текст в объекте того же типа.
+As you can see the interface contains a few simple methods which get in parameters text by different types transform it and return transformed text in objects the same types.
 
-Чтобы получить стандартный `TextProcessor` для преобразования BB-кодов в HTML, нужно воспользоваться фабрикой `org.kefirsf.bb.BBProcessorFactory`.
+To get the standard `TextProcessor` for BBCode to HTML translation you have to use a fabric `org.kefirsf.bb.BBProcessorFactory`.
 
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance().create();
 ```
-Теперь мы можем использовать его для преобразования нашего текста.
+Now you can use it to translate your text.
 
 ```java
 assert "<b>text</b>".equals(processor.process("[b]text[/b]"));
 ```
 
-Объект `processor` является потокобезопасным. Это означает, что его можно использовать в нескольких потоках одновременно.
+The object `processor` is thread safe. So you can use it in a few threads same time.
 
 Features
 --------
