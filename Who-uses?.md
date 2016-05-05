@@ -1,1 +1,7 @@
 * [JCommune](https://github.com/jtalks-org/jcommune) by [JTalks](http://jtalks.org/) 
+* [FPAndroid](https://github.com/rrkpp/FPAndroid)
+* [MI-Chat](https://github.com/AfzalivE/MI-Chat)
+* [The e-Democracia Client for Android](https://github.com/labhackercd/edm)
+* [ReadmoreElite](https://github.com/tobibechtold/ReadmoreElite)
+* [Stately](https://github.com/lloydtorres/stately)
+* [BBCodeForSponge](https://github.com/VcSaJen/BBCodeForSponge)
