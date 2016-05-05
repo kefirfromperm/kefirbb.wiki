@@ -90,7 +90,7 @@ assert "<b>text</b>".equals(processor.process("<b onclick=\"alert('Attack!');\">
 
 ### Textile ###
 
-KefirBB полностью поддерживает язык разметки Textile. Описание конфигурации можно найти по адресу [TxStyle](https://txstyle.org).
+KefirBB fully supports a markup language Textile. The syntax description is available at [TxStyle](https://txstyle.org).
 
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance()
@@ -100,7 +100,7 @@ assert "<p><b>text</b></p>".equals(processor.process("**text**"));
 
 ### Markdown ###
 
-В версию 1.2 включена частичная поддержка языка разметки Markdown. Описание синтаксиса можно найти на странице [Markdown Syntax](https://daringfireball.net/projects/markdown/syntax). Текущая реализация не поддерживает в полной мере списки и цитирование.
+Since version 1.2 the library partially supports a markup language Markdown. The syntax description is available at [Markdown Syntax](https://daringfireball.net/projects/markdown/syntax). Current realization doesn't fully support markdown lists and blockquotes.
 
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance()
