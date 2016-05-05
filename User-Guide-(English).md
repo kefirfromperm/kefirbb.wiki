@@ -105,7 +105,7 @@ Since version 1.2 the library partially supports a markup language Markdown. The
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance()
     .createFromResource(ConfigurationFactory.MARKDOWN_CONFIGURATION_FILE);
-assert "&lt;p&gt;&lt;strong&gt;text&lt;/strong&gt;&lt;/p&gt;".equals(processor.process("**text**"));
+assert "<p><strong>text</strong></p>".equals(processor.process("**text**"));
 ```
 
 ### Escape special sequences ###
