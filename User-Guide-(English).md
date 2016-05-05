@@ -110,7 +110,7 @@ assert "<p><strong>text</strong></p>".equals(processor.process("**text**"));
 
 ### Escape special sequences ###
 
-Часто встает задача исключения специальных последовательностей символов из текста и замены их другими последовательностями. Для этой цели, библиотека KefirBB содержит специальный класс `org.kefirsf.bb.EscapeProcessor`. Класс содержит конструктор, на вход которому подается массив последовательностей для исключения и замены.
+KefirBB contains a special class implemented an interface `TextProcessor` for replacement special character sequences. It contains a constructor with a parameter where you can put your special character sequences for replacement.
 
 ```java
 TextProcessor processor = new EscapeProcessor(
@@ -126,7 +126,7 @@ assert "4bcd3fghijk1mn0pqrstuvwxyz".equals(processor.process("abcdefghijklmnopqr
 
 ### Escape XML ###
 
-Исключение специальных символов XML может понадобиться для вставки произвольного текста в XML или HTML документ. Эта задача появлется достаточно регулярно, поэтому библиотека KefirBB содержит специальную фабрику, которая строит объект <code>org.kefirsf.bb.EscapeProcessor</code>, сконфигурированный для исключения специальных символов XML.
+Escaping apecial XML characters is a task which appears very often. It is needed to put a text into XML or HTML. So KefirBB contains special fabric which creates an object of `org.kefirsf.bb.EscapeProcessor` configured special for escaping XML characters.
 
 ```java
 TextProcessor processor = EscapeXmlProcessorFactory.getInstance().create();
@@ -135,40 +135,39 @@ assert "&lt;escape tag&gt;".equals(processor.process("<escape tag>"));
 
 ### Custom Configuration ###
 
-Программист может создать свою собственную конфигурацию процессора для своих специфических нужд. Конфигурация может быть задана декларативно в XML файле или программно. Существует несколько способов использовать свою конфигурацию.
+You can create your custom configuration of text processor for your specific tasks. The configuration can be defined declarative in an XML file or programmatically. There are a few ways to use custom configuration.
 
-Первый способ &mdash; это назвать файл конфигурации `kefirbb.xml` и поместить его в корень в `classpath`. После чего, воспользоваться стандартной фабрикой.
+The first way is to name a configuration file `kefirbb.xml` and put it in the root of `classpath`. Next to use standard factory.
 
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance().create();
 ```
-Фабрика сначала ищет конфигурацию по пути `classpath*:kefirbb.xml` и только если не находит, получает стандартную конфигурацию по пути `classpath*:org/kefirsf/bb/default.xml`. Отдельные параметры конфигурации могут быть вынесены в файлы `kefirbb.properties` и `kefirbb.properties.xml`, имеющие стандартный синтаксис `java.util.Properties`.
+The factory first finds a configuration by the path `classpath*:kefirbb.xml`. If didn't found uses default configuration by the path `classpath*:org/kefirsf/bb/default.xml`. Some configuration parameters can be defined in classpath resource files `kefirbb.properties` and `kefirbb.properties.xml which have standard syntax of java properties `java.util.Properties`.
 
-Однако, первый способ не может удовлетворить все потребности. Иногда требуется использовать несколько конфигураций или нет возможности разместить файл конфигурации в корне `classpath`. В этом случае можно использовать загрузку конфигурации из ресурсов.
+The second way is to give a configuration from classpath resource file.
 
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance().createFromResource("my/package/config.xml");
 ```
+It's needed when you have to use different configurations or can't put your configuration to the `classpath`.
 
-Можно получить конфигурацию из файла одним из двух способов.
+The third is to put a configuration in a file in the file system.
 
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance().create("config.xml");
 ```
-или
+or
 ```java
 TextProcessor processor = BBProcessorFactory.getInstance().create(new File("config.xml"));
 ```
 
-Можно использовать конфигурацию, созданную программно.
-
+The fourth is to create a programmatic configuration.
 ```java
 Configuration configuration  = new Configuration();
 ...
 TextProcessor processor = BBProcessorFactory.getInstance().create(configuration);
 ```
-
-Программную конфигурацию можно получить из XML-конфигурации при помощи фабрики `org.kefirsf.bb.ConfigurationFactory`.
+You can give programmatic configuration from an XML configuration by the fabric `org.kefirsf.bb.ConfigurationFactory`.
 
 Configuration Guide
 -------------------
