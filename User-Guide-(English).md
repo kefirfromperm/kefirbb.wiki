@@ -207,25 +207,25 @@ this is an example of simple configuration for escaping XML special sequences.
 
 #### Code ####
 
-Код &mdash; это основная единица преобразования текста. Именно код определяет какой фрагмент текста должен быть преобразован и как он должен быть преобразован.
+Codes are the main entities of a text translation. A code defines which text fragment must be converted and hof it must be converted.
 
-Код определяется при помощи тэга <code>code</code>. Внутри которого обязательны 2 тэга:
-* `pattern` &mdash; образец по которому находится фрагмент текста, который должен быть обработан, начиная с версии 1.1, паттернов может быть несколько в одном коде;
-* `template` &mdash; шаблон для генерации нового текста.
+A code id defined by a tag <code>code</code>. It contains two mandatory tags inside:
+* `pattern` &mdash; the pattern to find a text fragment for converting. Since version 1.1, you can define a few patterns in a code;
+* `template` &mdash; the template to generate new text.
 
-Так же у тэга `code` определены 2 аттрибута:
+Also a tag `code` contains two attributes:
 
-* `name` &mdash; название кода;
-* `priority` &mdash; приоритет кода (чем больше тем выше приоритет, по умолчанию "0").
+* `name` &mdash; a code name;
+* `priority` &mdash; a code priority (bigger priority is higher, by default `0`).
 
-Пример тэга `code`:
+This is an example of a tag `code`:
 ```xml
 <code name="bold">
     <pattern ignoreCase="true">[b]<var inherit="true"/>[/b]</pattern>
     <template>&lt;b&gt;<var/>&lt;/b&gt;</template>
 </code>
 ```
-Тэг `code` может быть определен непосредственно внутри тэга `configuration` или внутри тэга `scope`.
+A tag `code` can be defined inside the tag `configuration` inside a tag `scope`.
 
 ##### Pattern #####
 Тэг `pattern` может содержать текст и тэги: `var`, `constant`, `junk`, `bol`, `eol`, `blankline`, `url`, `email`. Во время обработки, процессор ищет фрагменты текста соответствующие тексту и константам в тэге <code>pattern</code> кода. Для тэга `pattern` можно так же указать атрибут `ignoreCase`, типа `boolean`. Если значение атрибута `ignoreCase` равно `true`, сравнение текста с образцом не будет зависеть от регистра.
