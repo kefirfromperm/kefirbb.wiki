@@ -298,20 +298,20 @@ A tag `code` can be defined inside the tag `configuration` inside a tag `scope`.
 * `code` &mdash; для определения кода (см. выше);
 * `coderef` &mdash; для ссылки на код, определенный вне тэга `scope`. У тэга `coderef` определен один атрибут `name`, который должен совпадать с именем кода.
 
-#### Parameter ####
+#### Parameters ####
 
-Параметры &mdash; это заранее определенные переменные, которые могут быть использованы при генерации текста в кодах, префиксе и суффиксе. Параметры определяются внутри тэга `params` при помощи тэгов `param`, у которых есть 2 атрибута:
-* `name` &mdash; название переменной;
-* `value` &mdash; значение.
+Parameters are predefined variables which can be used when a text generating in templates, a prefix and a suffix. Parameters are defined inside a tag `params` by tags `param` which have two attributes:
+* `name` &mdash; a variable name;
+* `value` &mdash; a variable value.
 
-Например:
+For example,
 ```xml
 <params>
     <param name="music" value="Punk"/>
 </params>
 ```
 
-Так же параметры могут быть заданы в отдельном файле `kefirbb.properties` или `kefirbb.properties.xml` в `classpath`. Форматы файлов определены в классе `java.util.Properties`.
+Also parameters can be defined in a separate file `kefirbb.properties` or `kefirbb.properties.xml` in `classpath`. File formats are defined by the class `java.util.Properties`.
 
 #### Prefix and Suffix ####
 
