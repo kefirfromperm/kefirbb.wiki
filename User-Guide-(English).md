@@ -315,7 +315,7 @@ A tag `code` can be defined inside the tag `configuration` inside a tag `scope`.
 
 #### Prefix and Suffix ####
 
-Префикс и суффикс добавляются в начале и конце обрабатываемого текста соответственно. Определяются при помощи тэгов `prefix` и `suffix`, аналогично тэгу `template`.
+Prefix and suffix are put in the beginning and the end of the text. They are defined by tags `prefix` and `suffix` the same way as a tag `template`.
 
 ```xml
 <prefix>&lt;!-- bbcodes begin --&gt;</prefix>
