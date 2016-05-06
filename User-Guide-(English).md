@@ -228,20 +228,20 @@ This is an example of a tag `code`:
 A tag `code` can be defined inside the tag `configuration` inside a tag `scope`.
 
 ##### Pattern #####
-Тэг `pattern` может содержать текст и тэги: `var`, `constant`, `junk`, `bol`, `eol`, `blankline`, `url`, `email`. Во время обработки, процессор ищет фрагменты текста соответствующие тексту и константам в тэге <code>pattern</code> кода. Для тэга `pattern` можно так же указать атрибут `ignoreCase`, типа `boolean`. Если значение атрибута `ignoreCase` равно `true`, сравнение текста с образцом не будет зависеть от регистра.
+A `pattern` can contains text and tags &mdash; `var`, `constant`, `junk`, `bol`, `eol`, `blankline`, `url`, `email`. When text is being processed the processor finds text fragments by elements inside a tag `pattern` of the code. Also you can define an attribute `ignoreCase` which has type `boolean`. If the value of the attribute `ignoreCase` is `true` then finding text by the pattern will ignore character case.
 
-Тэг `var` введен для определения переменных значений и имеет следующие атрибуты:
-* `name` &mdash; название переменной, по умолчанию `variable`;
-* `parse` &mdash; флаг указывающий на то, требуется ли обработка текста переменной, по умолчанию `true`;
-* `regex` &mdash; регулярное выражение, которому должна удовлетворять переменная, используется только если `parse=false`;
-* `scope` &mdash; определяет область видимости, которая будет использована для обработки текста переменной, используется только если `parse=true`, по умолчанию `ROOT`;
-* `inherit` &mdash; определяет что нужно унаследовать область видимости от внешнего кода, по умолчанию `false`;
-* `transparent` &mdash; определяет что переменная должна быть видна внешнему коду, по умолчанию `false`, введен для обработки атрибутов;
-* `action` &mdash; действие, которую нужно проделать с переменной:
-    + `rewrite` &mdash; переписывает значение переменной, поведение по умолчанию;
-    + `append` &mdash; добавляет к уже имеющемуся значению переменной новое значение;
-    + `check` &mdash; проверяет что текущее значение переменной совпадает с тем что в тексте.
-* `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
+A tag `var` defines variables and has attributes:
+* `name` &mdash; a variable name, by default `variable`;
+* `parse` &mdash; mark that is needed to process text of the variable, by default `true`;
+* `regex` &mdash; regular expression for variable parsing, it is used only if `parse=false`;
+* `scope` &mdash; defines a scope of codes for text processing of the variable, used only if `parse=true`, by default `ROOT`;
+* `inherit` &mdash; defines that it is needed to inherit a scope from the outside code, by default `false`;
+* `transparent` &mdash; marks that variable must be visible outside the code, by default `false`;
+* `action` &mdash; a variable action
+    + `rewrite` &mdash; rewrite a variable value;
+    + `append` &mdash; add the text to the existing variable;
+    + `check` &mdash; check if the variable text is the same as of an existing variable.
+* `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
 Тэг `constant` используется для обозначения константных значений в тэге `pattern`. Имеет следующие атрибуты:
 * `value` &mdash; значение константы;
