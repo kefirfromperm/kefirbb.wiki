@@ -282,19 +282,19 @@ A condition tag `if` contains attribute `name` and check if the variable was ini
 
 #### Scope ####
 
-Область видимости определяет какие коды могут быть использованы для обработки фрагмента текста. По умолчанию, используется область видимости с именем `ROOT`. Даже если она не определена в конфигурации то она все равно будет создана и в нее будут включены все коды определенные в тэге `configuration` но не в тэгах `scope`. Это удобно &mdash; для простых конфигурация с небольшим количеством кодов, разработчик может вовсе не заботиться об областях видимости.
+A scope defines which codes can be used for text processing. By default the scope with the name `ROOT` is used. Even if it is not defined in the configuration it exists and contains all the codes defined in a tag `configuration` but `scope`. It's usefule for simple configurations with a few codes. A developer must not be worry about scopes in this case.
 
-Область видимости определяется при помощи тэга `scope`, который может находиться внутри тэга `configuration`. Для тэга `scope` определны следующие атрибуты:
-* `name` &mdash; название области видимости;
-* `parent` &mdash; область видимости из которой будут унаследованы все коды;
-* `ignoreText` &mdash; означает что при обработке текста в этой области видимости нужно игнорировать весь текст, который не относится ни к одному из допустимых внутри этой области видимости кодов;
-* `strong` &mdash; указывает на то что в тексте могут содержаться только тэги из данной области видимости;
-* `min` &mdash; указывает минимальное количество тэгов из данной области видимости, которые должны содержаться в тексте, по умолчанию `-1` &mdash; не определено;
-* `max` &mdash; указывает максимальное количество тэгов из данной области видимости, которые могут содержаться в тексте, по умолчанию `-1` &mdash; не определено.
+A scope is defined by a tag `scope` which is situated inside a tag `configuration`. For a tag `scope` are defined attributes
+* `name` &mdash; a scope name;
+* `parent` &mdash; a parent scope, all the codes from the parent scope will be put into the scope;
+* `ignoreText` &mdash; signs that it is needed to ignore all the text which is not a codes of the scope;
+* `strong` &mdash; a text can contains only the scope codes not;
+* `min` &mdash; a minimum count of codes which must be in the text, by default `-1` is not defined;
+* `max` &mdash; a maximum count of codes which can be in the text, by default `-1` is not defined;
 
-Внутри тэга `scope` допустимы тэги:
-* `code` &mdash; для определения кода (см. выше);
-* `coderef` &mdash; для ссылки на код, определенный вне тэга `scope`. У тэга `coderef` определен один атрибут `name`, который должен совпадать с именем кода.
+Inside a tag `scope` tags are allowed
+* `code` &mdash; a code tag;
+* `coderef` &mdash; a reference to a tag `code` defined outside any tag `scope`. A tag `coderef` has an attribute `name`. It is a name of code.
 
 #### Parameters ####
 
