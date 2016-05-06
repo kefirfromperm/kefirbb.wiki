@@ -230,7 +230,7 @@ A tag `code` can be defined inside the tag `configuration` inside a tag `scope`.
 ##### Pattern #####
 A `pattern` can contains text and tags &mdash; `var`, `constant`, `junk`, `bol`, `eol`, `blankline`, `url`, `email`. When text is being processed the processor finds text fragments by elements inside a tag `pattern` of the code. Also you can define an attribute `ignoreCase` which has type `boolean`. If the value of the attribute `ignoreCase` is `true` then finding text by the pattern will ignore character case.
 
-A tag `var` defines variables and has attributes:
+A tag `var` defines variables and has attributes
 * `name` &mdash; a variable name, by default `variable`;
 * `parse` &mdash; mark that is needed to process text of the variable, by default `true`;
 * `regex` &mdash; regular expression for variable parsing, it is used only if `parse=false`;
@@ -252,33 +252,33 @@ A tag `junk` ignores all characters until a terminator.
 
 A tag `bol` indicates a beginning of line. Many markup languages use a beginning of line so it was added. Be careful when you use a tag `bol` a cursor position isn't changed and it will be in the beginning of line so don't use a tag `var` with the same scope after the `bol`. It will produce a stack overflow.
 
-A tag `eol` &mdash; an end of line. Processes characters of an end of line in all OS. Has attribute:
+A tag `eol` &mdash; an end of line. Processes characters of an end of line in all OS. Has attribute
 * `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
 A tab `blankline` &mdash; a blank line. Has attribute
 * `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-A tag `url` is used for parsing an URL addresses. Has attributes:
+A tag `url` is used for parsing an URL addresses. Has attributes
 * `name` &mdash; a variable name in which will be put an URL address, by default `url`;
 * `local` &mdash; allows to parse local addresses;
 * `schemaless` &mdash; allows to parse addresses without a schema, in this case will be used schema HTTP;
 * `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-A tag `email` &mdash; is used for parsing email addresses. Has attributes:
+A tag `email` &mdash; is used for parsing email addresses. Has attributes
 * `name` &mdash; a variable name in which will be put an email address, by default `email`;
 * `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
 ##### Template #####
 
-Тэг `template` может содержать текст и тэги `var` и `if`.
+A tag `template` can contains text and tags `var` and `if`.
 
-Тэг `var` используется для подстановки в результирующий текст значений переменных. Имеет следующие аттрибуты:
-* `name` &mdash; название переменной, значение которой нужно подставить в текст;
-* `function` &mdash; позволяет модифицировать значение переменной перед подстановкой. В настоящее время доступны следующие функции:
-    + `value` &mdash; значение переменной, поведение по умолчанию;
-    + `length` &mdash; длина текста переменной.
+A tag `var` is used for replacement to result text variable values. Has attributes
+* `name` &mdash; a variable name for replacement;
+* `function` &mdash; allows modify value of the variable before replacement. Now it supports functions
+    + `value` &mdash; a variable value, by default;
+    + `length` &mdash; length of a variable value text.
 
-Условный тэг `if` содержит аттрибут `name` и проверяет, была ли ранее проинициализирована переменная с данным именем. Если переменная с данным именем действительно была проинициализирована в данном коде, то в результирующий текст попадет содержимое тэга `if`. В противном случае &mdash; нет. Тэг `if`, так же как и тэг `template` может содержать текст, тэги `var` и `if`.
+A condition tag `if` contains attribute `name` and check if the variable was initialized before or now. If the variable was initialized in the code then to the result text will be put content of the tag `if`. Otherwise no. a tag `if` can contains text and tags `var` and `if` the same way as a tag `template`.
 
 #### Scope ####
 
