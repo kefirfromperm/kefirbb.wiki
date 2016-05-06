@@ -243,32 +243,30 @@ A tag `var` defines variables and has attributes:
     + `check` &mdash; check if the variable text is the same as of an existing variable.
 * `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-Тэг `constant` используется для обозначения константных значений в тэге `pattern`. Имеет следующие атрибуты:
-* `value` &mdash; значение константы;
-* `ignoreCase` &mdash; указывает на необходимость игнорировать регистр символов;
-* `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
+A tag `constant` is ued to describe constants in a tag `pattern`. It has attributes
+* `value` &mdash; a contant value;
+* `ignoreCase` &mdash; if it is true then ignore case, by default `true`;
+* `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-Тэг `junk` игнорирует все символы в исходном тексте до терминатора.
+A tag `junk` ignores all characters until a terminator.
 
-Тэг `bol` служит индикатором начала строки. Многие языки разметки, опираются на начало строки, поэтому он и был введен. Следует учесть, что при обработке тэга `bol` текущая позиция не изменяется и курсор по прежнему будет находиться на начале строки, поэтому нельзя после тэга `bol` ставить тэг `var` с областью видимости, включающей этот же код. Это приведет к появлению бесконечного цикла.
+A tag `bol` indicates a beginning of line. Many markup languages use a beginning of line so it was added. Be careful when you use a tag `bol` a cursor position isn't changed and it will be in the beginning of line so don't use a tag `var` with the same scope after the `bol`. It will produce a stack overflow.
 
-Тэг `eol` &mdash; конец строки. Обрабатывает символы конца строки, независимо от системы, в которой они были поставлены. Имеет следующие аттрибуты:
+A tag `eol` &mdash; an end of line. Processes characters of an end of line in all OS. Has attribute:
+* `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-* `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
+A tab `blankline` &mdash; a blank line. Has attribute
+* `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-Тэг `blankline` &mdash; пустая строка. Имеет следующие аттрибуты:
+A tag `url` is used for parsing an URL addresses. Has attributes:
+* `name` &mdash; a variable name in which will be put an URL address, by default `url`;
+* `local` &mdash; allows to parse local addresses;
+* `schemaless` &mdash; allows to parse addresses without a schema, in this case will be used schema HTTP;
+* `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
-* `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
-
-Тэг `url` испольуется для обозначения URL-адресов. Имеет следующие аттрибуты:
-* `name` &mdash; название переменной, в которую будет помещен URL-адрес, по умолчанию `url`;</li>
-* `local` &mdash; позволяет использовать локальные адреса;
-* `schemaless` &mdash; позволяет использовать адреса без указания схемы, в этом случае все адреса будут HTTP;
-* `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
-
-Тэг `email` &mdash; парсит email-адреса. Имеет следующие аттрибуты:
-* `name` &mdash; название переменной, в которую будет помещен email-адрес, по умолчанию `email`;
-* `ghost` &mdash; указывает на то что позицию курсора менять не нужно.
+A tag `email` &mdash; is used for parsing email addresses. Has attributes:
+* `name` &mdash; a variable name in which will be put an email address, by default `email`;
+* `ghost` &mdash; if it is true the processor doesn't change current cursor position, by default false.
 
 ##### Template #####
 
