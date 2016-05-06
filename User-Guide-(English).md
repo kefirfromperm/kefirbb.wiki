@@ -173,9 +173,9 @@ Configuration Guide
 -------------------
 ### XML Configuration ###
 
-Файл конфигурации &mdash; это XML-файл описывающий преобразование текста. Постоянный адрес схемы в Интернет (http://kefirsf.org/kefirbb/schema/kefirbb-1.2.xsd). В качестве корневого должен быть использован тэг `configuration` без атрибутов.
+A configuration file is a XML file which describes a text translation. The permanent address of the XML schema is (http://kefirsf.org/kefirbb/schema/kefirbb-1.2.xsd). You have to use the tag `configuration` without any attributes as root element in your XML configuration file.
 
-Пример простой конфигурации для процессора, фильтрующего спецсимволы XML:
+this is an example of simple configuration for escaping XML special sequences.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
