@@ -42,9 +42,14 @@ for the beginning you have to add a dependency on **kefirbb** library to your pr
 <dependency>
     <groupId>org.kefirsf</groupId>
     <artifactId>kefirbb</artifactId>
-    <version>1.2</version>
+    <version>1.5</version>
 </dependency>
 ```
+or, using Gradle 
+```xml
+compile 'org.kefirsf:kefirbb:1.5'
+```
+
 For other projects you have to download [kefirbb-1.2.jar](https://bintray.com/kefirsf/libs/org.kefirsf%3Akefirbb/1.2/view) and put the library to the `classpath` of your application.
 
 Text processing is done by objects which implements an interface `org.kefirsf.bb.TextProcessor`.
