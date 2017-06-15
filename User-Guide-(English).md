@@ -212,7 +212,7 @@ this is an example of simple configuration for escaping XML special sequences.
 
 #### Code ####
 
-Codes are the main entities of a text translation. A code defines which text fragment must be converted and hof it must be converted.
+Codes are the main entities of a text translation. A code defines which text fragment must be converted and how it must be converted.
 
 A code id defined by a tag <code>code</code>. It contains two mandatory tags inside:
 * `pattern` &mdash; the pattern to find a text fragment for converting. Since version 1.1, you can define a few patterns in a code;
